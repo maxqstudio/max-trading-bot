@@ -1,0 +1,61 @@
+# Retired learning-stack components
+
+The initial clone is preserved in the first local Git commit. The following files
+implement or exclusively test the retired learning stack. Retained strategy, risk,
+indicator, filter and bridge behavior has preserved and replacement coverage.
+
+- backend/api/paper_routes.py
+- backend/api/research_routes.py
+- backend/core/env_file.py
+- backend/engine/paper_cohorts.py
+- backend/engine/supervisor.py
+- backend/evolution/__init__.py
+- backend/evolution/backtester.py
+- backend/evolution/bandit.py
+- backend/evolution/champion_gate.py
+- backend/evolution/experience_hub.py
+- backend/evolution/llm_reflector.py
+- backend/evolution/meta_labeler.py
+- backend/evolution/monte_carlo.py
+- backend/evolution/optimizer.py
+- backend/evolution/pretrain.py
+- backend/evolution/rl_exit_agent.py
+- backend/evolution/sequence_net.py
+- backend/features/dataset.py
+- backend/llm/__init__.py
+- backend/llm/anthropic_provider.py
+- backend/llm/base.py
+- backend/llm/models_catalog.py
+- backend/llm/openai_compat_provider.py
+- backend/llm/presets.py
+- backend/llm/router.py
+- backend/llm/settings.py
+- frontend/src/components/EvolutionView.tsx
+- frontend/src/components/PaperCompare.tsx
+- frontend/src/components/ResearchView.tsx
+- frontend/src/components/SignalDiagnostics.tsx
+- llm_setup.bat
+- mql5/MaxTradingBridge.mq5
+- scripts/llm_setup.py
+- scripts/pretrain_models.py
+- scripts/reset_exclusive_paper_data.py
+- start_mt5_live.bat
+- tests/test_candidate_pool_rl.py
+- tests/test_e2e_simulation.py
+- tests/test_evolution_pipeline.py
+- tests/test_exclusive_reset.py
+- tests/test_features_and_dl.py
+- tests/test_full_entry_rl.py
+- tests/test_journal_origin.py
+- tests/test_llm_layer.py
+- tests/test_model_retention.py
+- tests/test_p0_p1_upgrades.py
+- tests/test_paper_cohorts.py
+- tests/test_pretrain_models.py
+- tests/test_restart_persistence.py
+- tests/test_restored_training.py
+- tests/test_safety_controls.py
+- tests/test_setup_api.py
+- tests/test_signal_diagnostics.py
+- tests/test_supervisor.py
+- tests/test_training_progress.py

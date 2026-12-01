@@ -1,0 +1,136 @@
+{
+  "files": {
+    "backend/strategies/band_reversion.py": "b751a0b8aa78976b9c0ecc3df275bc5b25c7689de736483dd567512793f6c30b",
+    "backend/strategies/base.py": "bbd8f3e9cc91037004433bfca1924a40e25ffae5ecadf886606dc91cff4ce156",
+    "backend/strategies/day_range_reversal.py": "31c7dd2a17ea9b72117cfe0a9127eb2fac97c34ae4919f3ba578e9e668c38fd7",
+    "backend/strategies/ema_vwap_pullback.py": "af4dd5fdc12885e7501bf42810e77a338289321bb37701d02f79dbdd04fd7ac5",
+    "backend/strategies/liquidity_sweep.py": "6d5313c6d02a8879bcab028e395fd16ab0c501d5f499ebda57ce08105c613009",
+    "backend/strategies/micro_breakout.py": "7c4dd9fe0cbebdd6f472a85f6d8fd8215fc49c6fbc631d9c7c3438b150c6c3a6",
+    "backend/strategies/registry.py": "35c046237a7757c41e0fb53675d554c8a63971a74016bd50501ef69cfa44e6fc",
+    "backend/strategies/structure_shift.py": "fb95cdb514773d5ee9d0785265f1fe0faf68e89ab3ec48109b5442cd502e66cb",
+    "backend/strategies/tick_imbalance.py": "c98ef322176d57d91ea19bc8e85551c48c56aeac06200cae553977140c34504a",
+    "backend/strategies/__init__.py": "756c51f3e84e7579fca9ee4238d86a2b9ef56f31acc13dff51f5951e9ced771d"
+  },
+  "config": {
+    "strategies": {
+      "liquidity_sweep": {
+        "enabled": true,
+        "lookback_bars": 16,
+        "min_wick_ratio": 0.55,
+        "sl_atr_mult": 1.45,
+        "tp_atr_mult": 2.2
+      },
+      "micro_breakout": {
+        "enabled": true,
+        "squeeze_window": 14,
+        "breakout_window": 10,
+        "min_body_atr": 0.45,
+        "sl_atr_mult": 1.35,
+        "tp_atr_mult": 2.4
+      },
+      "ema_vwap_pullback": {
+        "enabled": true,
+        "fast_ema": 9,
+        "slow_ema": 21,
+        "min_adx": 20.0,
+        "rsi_low": 38.0,
+        "rsi_high": 62.0,
+        "sl_atr_mult": 1.3,
+        "tp_atr_mult": 2.1
+      },
+      "tick_imbalance": {
+        "enabled": true,
+        "consecutive_bars": 3,
+        "min_momentum_atr": 0.55,
+        "sl_atr_mult": 1.25,
+        "tp_atr_mult": 2.0
+      },
+      "structure_shift": {
+        "enabled": true,
+        "swing_bars": 3,
+        "setup_window": 60,
+        "max_break_bars": 15,
+        "max_retest_bars": 25,
+        "min_engulf_body_atr": 0.5,
+        "min_leg_atr": 1.5,
+        "retest_min": 0.382,
+        "invalid_level": 0.786,
+        "sl_buffer_atr": 0.2,
+        "max_sl_atr": 3.0,
+        "target_stage": 2
+      },
+      "day_range_reversal": {
+        "enabled": true,
+        "sweep_bars": 30,
+        "stoch_low": 20.0,
+        "stoch_high": 80.0,
+        "sma_period": 3,
+        "sma_shift": 3,
+        "sl_buffer_atr": 0.2,
+        "max_sl_atr": 3.0,
+        "tp_rr": 1.5
+      },
+      "band_reversion": {
+        "enabled": true,
+        "outside_bars": 3,
+        "stoch_low": 20.0,
+        "stoch_high": 80.0,
+        "sl_buffer_atr": 0.3,
+        "max_sl_atr": 3.0,
+        "trend_filter": "not_against",
+        "target": "opposite"
+      }
+    },
+    "risk": {
+      "risk_per_trade_pct": 0.5,
+      "min_risk_pct": 0.2,
+      "max_risk_pct": 1.0,
+      "half_kelly_enabled": true,
+      "max_daily_drawdown_pct": 3.0,
+      "max_concurrent_positions": 3,
+      "max_usd_correlated_positions": 2,
+      "max_spread_atr_ratio": 0.3,
+      "max_cost_to_risk_ratio": 0.18,
+      "consecutive_loss_limit": 3,
+      "consecutive_loss_cooldown_min": 15,
+      "min_rr_ratio": 1.25
+    },
+    "shields": {
+      "rollover_blackout_enabled": true,
+      "rollover_start_utc": "21:50",
+      "rollover_end_utc": "23:10",
+      "news_blackout_enabled": true,
+      "news_file": "config/news_blackout.json",
+      "news_buffer_minutes": 15,
+      "spread_anomaly_multiplier": 2.5,
+      "shock_bar_atr_multiplier": 3.0,
+      "shock_cooldown_minutes": 10,
+      "friday_flatten_enabled": true,
+      "friday_flatten_utc": "20:45",
+      "preferred_sessions_only": false
+    },
+    "exits": {
+      "be_at_r": 0.85,
+      "be_offset_r": 0.08,
+      "trail_start_r": 1.25,
+      "trail_dist_r": 0.55
+    },
+    "paper": {
+      "commission_per_lot": 1.0
+    },
+    "filters": {
+      "htf_mode": "auto",
+      "htf_timeframe": "BOTH",
+      "trend_strategies_require_htf": false,
+      "block_breakout_in_ranging": false,
+      "session_mode": "auto",
+      "blocked_sessions": [
+        "asia",
+        "late"
+      ],
+      "ichimoku_mode": "auto",
+      "ichimoku_threshold": 3,
+      "min_samples": 30
+    }
+  }
+}
